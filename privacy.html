@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy | Mail Gateway Manager</title>
+  <meta name="description" content="What Mail Gateway Manager reads, stores and sends, where, and for how long.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://relayhaven.github.io/privacy.html">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>Mail Gateway Manager<small>by Relayhaven</small></span></a>
+    <nav aria-label="Pages">
+      <a href="./">Product</a>
+      <a href="install.html">Install guide</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+    </nav>
+  </header>
+  <main id="main">
+<h1>Privacy</h1>
+    <p class="lead">The extension runs on your Plesk server and sends nothing to us: no usage data, no statistics, no license checks.</p>
+    <p>This page covers the extension, support by email and this website. Contact for all of it: Relayhaven, <a href="mailto:relayhaven@proton.me">relayhaven@proton.me</a>. Relayhaven is an individual developer, not a company.</p>
+    <p>Last changed: 31 December 2026</p>
+
+    <h2>What the extension connects to</h2>
+    <table>
+      <tr><th scope="col">Where</th><th scope="col">What is sent</th></tr>
+      <tr><td>The mail gateway that the administrator connects</td><td>Its login. Requests to set up and check domains, to read statistics, and to list, preview, release and delete held mail. Allowed senders that a customer adds. Entries for a domain carry a comment with the name of the Plesk server and the time.</td></tr>
+      <tr><td>DNS, through the server's own resolver</td><td>Names to look up: the MX records of your domains, the address of the gateway and, before a held message is released while Plesk's DMARC check is on, the DMARC and DKIM records of the sender's domain.</td></tr>
+      <tr><td>The mail server for support and alert emails: this server's own, or the SMTP server the administrator enters</td><td>The emails described below, only if the administrator turns them on or sends a test.</td></tr>
+    </table>
+    <p>Whoever runs the gateway, the DNS resolver and the mail server is chosen by the administrator of the Plesk server, not by us.</p>
+
+    <h2>What the extension stores</h2>
+    <p>Everything is stored on the Plesk server, in the extension's own database and in Plesk's settings.</p>
+    <table>
+      <tr><th scope="col">Data</th><th scope="col">How long</th></tr>
+      <tr><td>Gateway address, user name, certificate fingerprint and connection state</td><td>Until changed, or until the extension is uninstalled</td></tr>
+      <tr><td>Passwords for the gateway and for the SMTP server, encrypted by Plesk</td><td>Until changed or removed, or until uninstalled</td></tr>
+      <tr><td>Domain names, their protection state, original MX records and the entries made on the gateway</td><td>While the domain is managed. Records of finished steps stay until uninstalled.</td></tr>
+      <tr><td>Audit log: Plesk login and role, time, action, domain, result and, for actions on held mail, the gateway's message ID</td><td>365 days, or what the administrator sets (30 to 3650 days)</td></tr>
+      <tr><td>Record of released and deleted messages: the gateway's message ID, mailbox, account and time. It prevents a second release.</td><td>Until uninstalled</td></tr>
+      <tr><td>Senders that customers always allow: mailbox, sender address, account</td><td>Until removed by the customer, or by the extension when the domain changes owner or name or loses the permission</td></tr>
+      <tr><td>Quarantine list shown on the page: sender, recipient, subject, time, size</td><td>Used for 60 seconds, then deleted at the next scheduled run, normally within 15 minutes</td></tr>
+      <tr><td>Counts of blocked spam and viruses per domain, without addresses or messages</td><td>Until replaced by the next count</td></tr>
+      <tr><td>Settings for support and alerts, including the addresses entered there, and the name and logo for customer pages</td><td>Until changed, or until uninstalled</td></tr>
+      <tr><td>Count of support emails sent: account and time, for the sending limit</td><td>2 days</td></tr>
+      <tr><td>Error messages in Plesk's own log, with a reference ID</td><td>As long as Plesk keeps its log</td></tr>
+    </table>
+    <p>In the browser, the extension stores one setting: the sort order of the quarantine list.</p>
+
+    <h2>Content of messages</h2>
+    <p>Messages stay on the mail gateway. The extension does not store, cache or log their text or attachments.</p>
+    <ul>
+      <li>The preview reads one message from the gateway when a user opens it, and shows its text once.</li>
+      <li>Before a release, the extension may read the whole message to check the sender's DKIM signature. It is not kept.</li>
+      <li>How long the gateway keeps held mail is set on the gateway.</li>
+    </ul>
+
+    <h2>Emails the extension sends</h2>
+    <ul>
+      <li><b>Alerts</b> (off by default) go to the address the administrator sets, or to the Plesk administrator's address. They name the domains and the problem.</li>
+      <li><b>The customer support form</b> (off by default) sends a customer's message to the support address of their hosting provider. It adds the customer's Plesk login, contact name and contact email (and the administrator's login, if an administrator was logged in as the customer), the domain they chose, the server's name, the time and the extension's version. The text is not stored on the server.</li>
+    </ul>
+    <p>Neither goes to Relayhaven, unless an administrator enters our address there.</p>
+
+    <h2 id="support-emails">When you write to us</h2>
+    <p>Emails to <a href="mailto:relayhaven@proton.me">relayhaven@proton.me</a> are received and stored by Proton Mail, the email service we use. We see your address, your name if you give it, and what you write. We use it only to answer you and to fix the problem.</p>
+    <p>There is no fixed time after which support emails are deleted. Write to the same address if you want yours to be deleted. How Proton handles data is described in <a href="https://proton.me/legal/privacy">Proton's privacy policy</a>.</p>
+
+    <h2>This website</h2>
+    <p>This website sets no cookies, runs no scripts and loads nothing from other sites. It is hosted by GitHub Pages. GitHub logs the IP addresses of visitors for security, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+
+    <h2>Uninstalling</h2>
+    <p>Uninstalling deletes the extension's database and settings from the Plesk server. What is on the mail gateway stays there: held mail, domain entries and allowed senders. Lines already written to Plesk's log stay until Plesk removes them.</p>
+  </main>
+  <footer>
+    <p>Mail Gateway Manager is an independent product by Relayhaven, an individual developer. It is not made, endorsed or supported by Plesk or by Proxmox. Plesk and Proxmox are trademarks of their owners and are named only to say what the extension works with.</p>
+    <p>Contact: <a href="mailto:relayhaven@proton.me">relayhaven@proton.me</a></p>
+  </footer>
+</body>
+</html>

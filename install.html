@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install guide | Mail Gateway Manager</title>
+  <meta name="description" content="Install Mail Gateway Manager on Plesk, connect your Proxmox Mail Gateway and protect the first domain.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://relayhaven.github.io/install.html">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>Mail Gateway Manager<small>by Relayhaven</small></span></a>
+    <nav aria-label="Pages">
+      <a href="./">Product</a>
+      <a href="install.html" aria-current="page">Install guide</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <main id="main">
+<h1>Install guide</h1>
+    <p class="lead">From an empty gateway to the first protected domain. Nothing changes for your mail before the last step.</p>
+    <p class="note">The first public release is being prepared for the Plesk Extensions Catalog. Step 2 works as soon as it is listed there.</p>
+
+    <h2>Before you start</h2>
+    <ul>
+      <li>Plesk Obsidian 18.0.76 or later on Ubuntu 22.04 or 24.04.</li>
+      <li>A Proxmox Mail Gateway on another machine, with internet access for its daily spam rule updates.</li>
+      <li>From the Plesk server to the gateway: port 8006 (HTTPS) and port 25 (SMTP).</li>
+      <li>From the gateway to the Plesk server: port 25 (SMTP).</li>
+      <li>A public host name for the gateway, for example <code>mx.example.com</code>.</li>
+    </ul>
+
+    <h2>1. Create a user on the gateway</h2>
+    <p>Use an account only for this extension. It needs the Administrator role to manage relay domains, transports and the quarantine. <code>root@pam</code> is refused. On the gateway's shell:</p>
+    <pre><code>pmgsh create /access/users --userid plesk@pmg --role admin --enable 1 --password '&lt;a long random password&gt;'</code></pre>
+    <p>If the gateway uses a self-signed certificate, note its fingerprint. You compare it in step 3:</p>
+    <pre><code>openssl x509 -in /etc/pmg/pmg-api.pem -noout -fingerprint -sha256</code></pre>
+
+    <h2>2. Install the extension</h2>
+    <p>In Plesk, open <b>Extensions</b>, search for <b>Mail Gateway Manager</b> and install it. Then open <b>Tools &amp; Settings &gt; Mail &gt; Mail Gateway Manager</b>. The setup assistant starts.</p>
+
+    <h2>3. Follow the setup assistant</h2>
+    <ol>
+      <li><b>Connect.</b> Enter the gateway's address, the user <code>plesk@pmg</code> and its password. The connection is tested before anything is saved.</li>
+      <li><b>Mail routing.</b> Check the MX host name and the delivery address, which is where the gateway hands over good mail: this server, as the gateway reaches it.</li>
+      <li><b>Customer access.</b> Choose the service plans whose customers may see their quarantine, or none. You can change this later.</li>
+      <li><b>Domains.</b> Choose the domains to protect, or import what you already set up on the gateway by hand.</li>
+      <li><b>Review.</b> Look at every MX record before and after, then confirm.</li>
+    </ol>
+
+    <h2 id="dmarc">4. Settle Plesk's DMARC check</h2>
+    <p>Plesk checks incoming mail with DMARC by default. Behind a gateway it compares the sender with the gateway's address. It can then accept real mail from strict senders and throw it away without telling anybody. The extension switches no MX while that can happen.</p>
+    <p>In the dialog, choose <b>Trust the gateway's address (recommended)</b>. It adds the gateway's address, and only that, to Plesk's SPF local rules. You see the rules before and after, and can put the earlier setting back.</p>
+
+    <h2>5. Check the gateway</h2>
+    <ul>
+      <li><b>Verify Receivers.</b> In the gateway's web interface, open Configuration &gt; Mail Proxy &gt; Options and set it to <b>Yes (450)</b>. Then the gateway no longer accepts mail for mailboxes that do not exist.</li>
+      <li><b>The mark in the subject.</b> The gateway's own spam rule writes "SPAM:" into the subject of mail it holds. That breaks the sender's DKIM signature, so held mail of strict senders cannot be released. If you want customers to be able to release it, open Mail Filter &gt; Rules, select the rule that holds spam and take the action "Modify Spam Subject" out of it. Settings in the extension names the rules that do this. It counts for mail held from then on.</li>
+      <li><b>Disclaimers and removed attachments.</b> Rules that add a disclaimer to incoming mail, or remove attachments, also break the signature. Plesk can then discard real mail whose return address belongs to another domain, as newsletters often have. Add disclaimers to outgoing mail only.</li>
+    </ul>
+
+    <h2>6. See that it works</h2>
+    <p>The domain first shows <b>Waiting for DNS</b> and then <b>Protected</b>, when the new MX is visible on the internet. Mail arrives during the change either way.</p>
+
+    <h2>Remove it safely</h2>
+    <ol>
+      <li>Open Settings and choose <b>Disconnect all domains</b>. The original MX records come back first.</li>
+      <li>Wait until Settings says that it is safe to uninstall. This takes at least 48 hours, because other mail servers remember the old MX for a while.</li>
+      <li>Uninstall the extension in Plesk.</li>
+    </ol>
+    <p>If you uninstall it earlier, mail keeps going through the gateway, and the removal prints what is left to undo by hand.</p>
+  </main>
+  <footer>
+    <p>Mail Gateway Manager is an independent product by Relayhaven, an individual developer. It is not made, endorsed or supported by Plesk or by Proxmox. Plesk and Proxmox are trademarks of their owners and are named only to say what the extension works with.</p>
+    <p>Contact: <a href="mailto:relayhaven@proton.me">relayhaven@proton.me</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mail Gateway Manager: protect Plesk domains with a Proxmox Mail Gateway</title>
+  <meta name="description" content="A Plesk extension that sends the mail of your domains through a Proxmox Mail Gateway without losing mail, and gives customers safe access to their own quarantine.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://relayhaven.github.io/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>Mail Gateway Manager<small>by Relayhaven</small></span></a>
+    <nav aria-label="Pages">
+      <a href="./" aria-current="page">Product</a>
+      <a href="install.html">Install guide</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <main id="main">
+<section class="hero">
+      <h1>Put a mail gateway in front of Plesk without losing mail</h1>
+      <p class="lead">Mail Gateway Manager is a Plesk extension. It sends the mail of your Plesk domains through your own Proxmox Mail Gateway, which filters spam and viruses, and lets customers look after their own held mail in Plesk.</p>
+      <ol class="route" aria-label="The way of a message">
+        <li><b>Sender</b><span>any mail server</span></li>
+        <li class="gate"><b>Your mail gateway</b><span>filters, holds spam</span></li>
+        <li><b>Your Plesk server</b><span>mailboxes</span></li>
+      </ol>
+      <p><a class="button" href="install.html">Read the install guide</a></p>
+      <p class="note">The first public release is being prepared for the Plesk Extensions Catalog and cannot be downloaded yet. It is the Free edition, for up to 3 protected domains.</p>
+    </section>
+
+    <section>
+      <h2>For the administrator</h2>
+      <div class="cards">
+        <div><h3>Nothing changes before you confirm</h3><p>The gateway is set up and read back first. Then you see every MX record before and after on one screen. The MX changes only when you confirm.</p></div>
+        <div><h3>A way back</h3><p>Unprotect puts the original MX back first. The gateway keeps relaying late mail for at least 48 hours before its entries are removed.</p></div>
+        <div><h3>Finds what loses mail</h3><p>Plesk's own DMARC check can silently discard real mail that arrives through a gateway. No MX is switched before you have settled that, and the fix is one confirmation.</p></div>
+        <div><h3>The real state of each domain</h3><p>Gateway entries, MX in Plesk and public MX are checked every 15 minutes. If one changes, you see which, and whether mail is affected.</p></div>
+      </div>
+      <figure><img src="images/overview.png" width="776" height="560" alt="The administrator's Overview: domains protected and not protected, quarantined mail, items that need attention and the gateway connection"><figcaption>The Overview, with example data</figcaption></figure>
+      <figure><img src="images/domains.png" width="776" height="560" alt="The Domains page: each domain with its state, its gateway entries and its public MX"><figcaption>The Domains page, with example data</figcaption></figure>
+      <p>Also included: several domains at once, automatic preparation of new domains, import of gateway entries you made by hand, mail aliases, an audit log with CSV export, optional alert emails, and <code>plesk ext mail-gateway-manager status</code> for scripts.</p>
+    </section>
+
+    <section>
+      <h2>For your customers</h2>
+      <p>With a service plan permission that is off by default, customers see in plain words whether their mail is protected, and open the quarantine of their own domains only.</p>
+      <figure><img src="images/quarantine.png" width="776" height="560" alt="The customer's quarantine page with a list of held messages and buttons to preview, release and delete them"><figcaption>A customer's quarantine, with example data</figcaption></figure>
+      <ul>
+        <li>Preview as plain text: no pictures, no links to click, no attachments to open.</li>
+        <li>Release, delete, or release and always allow the sender for that one mailbox.</li>
+        <li>A message that Plesk would throw away after its release stays held, and the page says why.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Requirements</h2>
+      <table>
+        <tr><th scope="row">Plesk</th><td>Plesk Obsidian 18.0.76 or later on Linux</td></tr>
+        <tr><th scope="row">Tested systems</th><td>Ubuntu 22.04 and Ubuntu 24.04. Other systems were not tested and are not supported.</td></tr>
+        <tr><th scope="row">Mail gateway</th><td>Your own Proxmox Mail Gateway on another machine (tested with 9.1.9). The extension does not filter mail itself.</td></tr>
+        <tr><th scope="row">Edition</th><td>Free: up to 3 protected domains. Mail aliases go with their domain and do not count.</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Known limits</h2>
+      <ul>
+        <li>One gateway, or one cluster with up to four MX names, per Plesk server.</li>
+        <li>Tested with our own mail server and messages built like those of large providers, not with the real servers of Gmail and Outlook.</li>
+        <li>Additional users that a customer adds in Plesk have no access to the quarantine.</li>
+        <li>Not every held message can be released while Plesk's DMARC check is on. <a href="troubleshooting.html#not-released">Why, and what to do</a>.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>Mail Gateway Manager is an independent product by Relayhaven, an individual developer. It is not made, endorsed or supported by Plesk or by Proxmox. Plesk and Proxmox are trademarks of their owners and are named only to say what the extension works with.</p>
+    <p>Contact: <a href="mailto:relayhaven@proton.me">relayhaven@proton.me</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting | Mail Gateway Manager</title>
+  <meta name="description" content="Messages of Mail Gateway Manager, what they mean for your mail and what to do.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://relayhaven.github.io/troubleshooting.html">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>Mail Gateway Manager<small>by Relayhaven</small></span></a>
+    <nav aria-label="Pages">
+      <a href="./">Product</a>
+      <a href="install.html">Install guide</a>
+      <a href="troubleshooting.html" aria-current="page">Troubleshooting</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <main id="main">
+<h1>Troubleshooting</h1>
+    <p class="lead">Find the message you see. Each answer says first whether mail is affected.</p>
+
+    <h2 id="not-released">"Not released, still in quarantine"</h2>
+    <p><b>Mail:</b> the message is safe in the quarantine until the gateway deletes it. The page shows the date.</p>
+    <p>The sender's domain asks mail servers to reject mail they cannot verify (DMARC policy "reject"). A released message comes from the gateway, so Plesk accepts it only if the sender's DKIM signature is still intact. Otherwise Plesk would throw it away without telling anybody. The extension checks this first and does not release such a message.</p>
+    <table>
+      <tr><th scope="col">The page says</th><th scope="col">What to do</th></tr>
+      <tr><td>The message has no valid signature</td><td>Forged mail looks the same. Read it with Preview. If you know the sender, ask them to send it again.</td></tr>
+      <tr><td>The message was changed after the sender signed it</td><td>Usually the gateway wrote "SPAM:" into the subject. Read it with Preview, or ask the sender to send it again. The administrator can <a href="install.html">take that action out of the gateway's rule</a> (step 5), so that mail held later can be released.</td></tr>
+      <tr><td>It could not be checked</td><td>DNS did not answer. Try again later.</td></tr>
+    </table>
+    <p>For the administrator: turning off Plesk's DMARC check for the whole server also makes a release possible, but then every domain on the server loses that protection.</p>
+    <div class="warn"><p><b>Do not release such mail in the gateway's own web interface.</b> Nothing stops you there, and Plesk throws the message away. It is then gone from the quarantine too.</p></div>
+
+    <h2>Real mail never arrives, and nobody gets an error</h2>
+    <p><b>Mail:</b> can be lost until this is fixed.</p>
+    <p>Look at Settings &gt; <b>Plesk's DMARC check</b> and choose "Trust the gateway's address". To find a message that was thrown away, run this on the Plesk server and look for "message discarded by a mail handler":</p>
+    <pre><code>grep -i "dmarc" /var/log/maillog</code></pre>
+    <p>If the gateway is trusted already, check whether one of its rules changes incoming mail: a disclaimer, a mark in the subject, or removed attachments. Such mail can be discarded when its return address belongs to another domain. The message cannot be brought back. Its sender must send it again.</p>
+
+    <h2>Connection to the gateway</h2>
+    <table>
+      <tr><th scope="col">You see</th><th scope="col">Mail</th><th scope="col">What to do</th></tr>
+      <tr><td>Gateway offline</td><td>Not affected by the message itself; changes wait</td><td>Check that the gateway runs and that the Plesk server reaches it on port 8006.</td></tr>
+      <tr><td>Login rejected</td><td>Not affected</td><td>The password of the gateway user changed, or the user is disabled. Settings &gt; Change connection.</td></tr>
+      <tr><td>Certificate changed</td><td>Not affected; changes wait</td><td>Compare the fingerprint on the gateway. Confirm it only if you know why it changed.</td></tr>
+      <tr><td>This server cannot reach the gateway on port 25</td><td>Not affected</td><td>Allow outgoing SMTP from the Plesk server to the gateway.</td></tr>
+      <tr><td>Mail is waiting at the gateway</td><td>Late, not lost yet</td><td>The gateway cannot deliver to Plesk. Check the delivery address and port 25 on the Plesk server.</td></tr>
+    </table>
+
+    <h2>A domain "Needs attention"</h2>
+    <p><b>Mail:</b> usually keeps arriving. The Domains page says so for each case.</p>
+    <p>Something does not match any more, for example an MX record that somebody changed. Nothing was overwritten. The page shows the reason and a button to fix it. If it says that mail is refused or returned, fix it at once.</p>
+
+    <h2>The limit of 3 domains is reached</h2>
+    <p><b>Mail:</b> not affected. Every protected domain stays protected.</p>
+    <p>To protect another domain, unprotect one first. The place is free as soon as you confirm Unprotect.</p>
+
+    <h2>"You don't have access to quarantined mail"</h2>
+    <ul>
+      <li>The administrator turns on "View and release quarantined mail" for the service plan or the subscription.</li>
+      <li>For a reseller's customers, the permission must also be on for the reseller's own account.</li>
+      <li>Additional users have no access. Only the account owner does.</li>
+    </ul>
+
+    <h2>Obvious spam is delivered</h2>
+    <p><b>Mail:</b> arrives, but unfiltered.</p>
+    <p>A gateway without internet access cannot update its spam rules, and a failed update can leave it without any. Give the gateway internet access, or set its HTTP proxy, then check its spam rules.</p>
+
+    <h2>A large message is returned</h2>
+    <p>The gateway and Plesk each have a size limit. Set the gateway's limit (Configuration &gt; Mail Proxy &gt; Options, "Message Size") no higher than Plesk's (Mail Server Settings, "Maximum message size").</p>
+
+    <h2>Still stuck?</h2>
+    <p><a href="support.html">Write to support</a> with the output of <code>plesk ext mail-gateway-manager status</code> and, if there is one, the reference ID of the error.</p>
+  </main>
+  <footer>
+    <p>Mail Gateway Manager is an independent product by Relayhaven, an individual developer. It is not made, endorsed or supported by Plesk or by Proxmox. Plesk and Proxmox are trademarks of their owners and are named only to say what the extension works with.</p>
+    <p>Contact: <a href="mailto:relayhaven@proton.me">relayhaven@proton.me</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+:root {
+  --ink: #16232f; --soft: #4d5f70; --paper: #ffffff; --band: #f1f5f9; --line: #d3dde6; --accent: #1d6fb8; --on-accent: #ffffff; --warn: #fff4dd; --warn-line: #d99a1c;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 17px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e6edf3; --soft: #a5b4c3; --paper: #101820; --band: #19242f; --line: #2f3e4d; --accent: #6db4f2; --on-accent: #0b1a28; --warn: #33290f; --warn-line: #d99a1c; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+header, main, footer { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-top: 1.1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; font-weight: 650; line-height: 1.2; }
+.brand small { display: block; font-weight: 400; color: var(--soft); font-size: .8rem; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .95rem; }
+nav a { color: var(--soft); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current] { color: var(--ink); border-color: var(--accent); }
+a { color: var(--accent); }
+a:focus-visible, .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem 1rem; }
+main { padding-top: 2.25rem; padding-bottom: 3rem; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.4rem; line-height: 1.3; margin: 2.6rem 0 .6rem; }
+h3 { font-size: 1.05rem; margin: 0 0 .3rem; }
+p, ul, ol { max-width: 44rem; }
+li { margin: .35rem 0; }
+.lead { font-size: 1.15rem; color: var(--soft); }
+.button { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; padding: .65rem 1.15rem; border-radius: 6px; font-weight: 600; }
+.note { border-left: 3px solid var(--accent); padding: .1rem 0 .1rem 1rem; color: var(--soft); }
+.warn { background: var(--warn); border-left: 3px solid var(--warn-line); padding: .2rem 1rem; max-width: 44rem; margin: 1.2rem 0; }
+.route { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem; padding: 0; margin: 2rem 0; max-width: none; }
+.route li { position: relative; margin: 0; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--band); }
+.route li + li::before { content: "\2192"; position: absolute; left: -1.75rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.3rem; }
+.route .gate { border-color: var(--accent); }
+.route b, .route span { display: block; }
+.route span { color: var(--soft); font-size: .9rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.4rem 2rem; margin: 1.2rem 0; }
+.cards p { margin: 0; }
+figure { margin: 1.8rem 0; }
+figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; display: block; background: #fff; }
+figcaption { color: var(--soft); font-size: .9rem; margin-top: .4rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .96rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .8rem .6rem 0; border-bottom: 1px solid var(--line); }
+th[scope="row"] { width: 11rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
+pre { background: var(--band); border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; overflow-x: auto; }
+pre code { overflow-wrap: normal; }
+footer { border-top: 1px solid var(--line); padding-top: 1.2rem; padding-bottom: 2.5rem; color: var(--soft); font-size: .9rem; }
+footer p { max-width: 48rem; }
+@media (max-width: 40rem) {
+  .route { grid-template-columns: 1fr; gap: 2rem; }
+  .route li + li::before { content: "\2193"; left: 1rem; top: -1.95rem; transform: none; }
+  table, tbody, tr, th, td { display: block; }
+  tr { border-bottom: 1px solid var(--line); padding: .5rem 0; }
+  th, td { border: 0; padding: .15rem 0; }
+  th[scope="row"] { width: auto; }
+  tr:has(th[scope="col"]) { display: none; }
+}
